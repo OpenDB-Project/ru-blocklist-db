@@ -1,0 +1,85 @@
+# Candidate registry. No external data is collected or redistributed until reviewed.
+# enabled controls collection; redistributable controls public export independently.
+[[source]]
+id = "rublacklist"
+url = "https://reestr.rublacklist.net/"
+kind = "registry"
+enabled = false
+redistributable = false
+
+[[source]]
+id = "zapret_info"
+url = "https://github.com/zapret-info/z-i"
+kind = "registry_mirror"
+enabled = false
+redistributable = false
+
+[[source]]
+id = "antifilter_download"
+url = "https://antifilter.download/"
+kind = "community"
+enabled = false
+redistributable = false
+
+[[source]]
+id = "antifilter_network"
+url = "https://antifilter.network/"
+kind = "community"
+enabled = false
+redistributable = false
+
+[[source]]
+id = "cheburcheck"
+url = "https://github.com/LowderPlay/cheburcheck"
+kind = "community"
+enabled = false
+redistributable = false
+
+[[source]]
+id = "cdn_ip_ranges"
+url = "https://github.com/123jjck/cdn-ip-ranges"
+kind = "infrastructure"
+enabled = false
+redistributable = false
+
+[[source]]
+id = "refilter"
+url = "https://github.com/1andrevich/Re-filter-lists"
+kind = "community"
+enabled = false
+redistributable = false
+
+[[source]]
+id = "ooni"
+url = "https://ooni.org/data/"
+kind = "measurement"
+enabled = false
+redistributable = false
+
+[[source]]
+id = "globalping"
+url = "https://globalping.io/"
+kind = "measurement"
+enabled = false
+redistributable = false
+
+[[source]]
+id = "ripe_atlas"
+url = "https://atlas.ripe.net/"
+kind = "measurement"
+enabled = false
+redistributable = false
+
+[[source]]
+id = "censored_planet"
+url = "https://censoredplanet.org/"
+kind = "measurement"
+enabled = false
+redistributable = false
+
+[[source]]
+id = "ioda"
+url = "https://ioda.inetintel.cc.gatech.edu/"
+kind = "outage_context"
+enabled = false
+redistributable = false

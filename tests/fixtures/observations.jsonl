@@ -1,0 +1,2 @@
+{"source":"synthetic","external_id":"a","target_kind":"domain","target":"example.com","evidence_kind":"measurement","status":"suspected","observed_at":1700000000,"country":"RU","city":"Yekaterinburg","asn":64496,"scope":"vantage","protocol":"https"}
+{"source":"synthetic","external_id":"b","target_kind":"domain","target":"example.com","evidence_kind":"measurement","status":"accessible","observed_at":1700000000,"country":"RU","city":"Khabarovsk","asn":64497,"scope":"vantage","protocol":"https"}

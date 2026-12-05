@@ -1,0 +1,25 @@
+name: Release readiness
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest
+      - run: |
+          python - <<'PY'
+          import tomllib
+          from pathlib import Path
+          sources = tomllib.loads(Path("config/sources.toml").read_text())["source"]
+          if not any(s["enabled"] and s["redistributable"] for s in sources):
+              print("No reviewed production source; no public release will be created.")
+          else:
+              raise SystemExit("Production snapshot and publication pipeline not implemented")
+          PY
