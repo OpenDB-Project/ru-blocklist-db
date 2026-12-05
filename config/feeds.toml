@@ -57,17 +57,42 @@ evidence = "community"
 status = "suspected"
 
 [[feed]]
-id = "cdn_ipv4"
-source = "cdn_ip_ranges"
-url = "https://raw.githubusercontent.com/123jjck/cdn-ip-ranges/main/all/all_plain_ipv4.txt"
-format = "ipv4"
-evidence = "infrastructure"
-status = "associated"
-
-[[feed]]
 id = "cheburcheck_domains"
 source = "cheburcheck"
 url = "https://raw.githubusercontent.com/LowderPlay/cheburcheck/master/querying/dist-domains.txt"
 format = "domain"
 evidence = "community"
 status = "suspected"
+
+[[feed]]
+id = "cdn_all"
+source = "cdn_ip_ranges"
+url = "https://raw.githubusercontent.com/123jjck/cdn-ip-ranges/main/all/all_plain.txt"
+format = "ip"
+evidence = "infrastructure"
+status = "associated"
+
+[[feed]]
+id = "rublacklist_domains"
+source = "rublacklist"
+url = "https://reestr.rublacklist.net/api/v3/domains/"
+format = "json_domain"
+evidence = "registry"
+status = "listed"
+
+[[feed]]
+id = "rublacklist_ips"
+source = "rublacklist"
+url = "https://reestr.rublacklist.net/api/v3/ips/"
+format = "json_ip"
+evidence = "registry"
+status = "listed"
+
+[[feed]]
+id = "zapret_info_archive"
+source = "zapret_info"
+url = "https://raw.githubusercontent.com/zapret-info/z-i/9133e4327bbcf9adc1cba24360f50e50a6b4d11c/dump.csv.gz"
+format = "registry_gzip"
+evidence = "registry"
+status = "listed"
+archive_at = 1759314304

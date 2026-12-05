@@ -64,3 +64,8 @@ CREATE TABLE IF NOT EXISTS crawl_snapshots (
     records INTEGER NOT NULL CHECK(records > 0)
 );
 CREATE INDEX IF NOT EXISTS crawl_snapshots_feed ON crawl_snapshots(feed, fetched_at);
+
+CREATE TABLE IF NOT EXISTS feed_metadata (
+    feed TEXT PRIMARY KEY,
+    archived INTEGER NOT NULL CHECK(archived IN (0,1))
+);

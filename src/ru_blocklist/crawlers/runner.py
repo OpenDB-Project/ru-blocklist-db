@@ -28,7 +28,14 @@ def record(conn: sqlite3.Connection, feed: Feed, result: Download, now: int) -> 
     changed = previous is None or previous[0] != digest
     snapshot_at = max(now, previous[1] + 1) if changed and previous else (
         now if changed else previous[1])
+    if feed.archive_at is not None:
+        if previous is not None and changed:
+            raise ValueError("pinned archive unexpectedly changed")
+        snapshot_at = feed.archive_at
     with conn:
+        conn.execute("""INSERT INTO feed_metadata(feed, archived) VALUES (?,?)
+                     ON CONFLICT(feed) DO UPDATE SET archived=excluded.archived""",
+                     (feed.id, int(feed.archive_at is not None)))
         if changed:
             for target in targets:
                 ingest(conn, Observation(
@@ -37,7 +44,7 @@ def record(conn: sqlite3.Connection, feed: Feed, result: Download, now: int) -> 
                     country="RU", scope="unknown", reference=feed.url,
                 ))
             conn.execute("INSERT INTO crawl_snapshots(feed,source,digest,fetched_at,records) VALUES (?,?,?,?,?)",
-                         (feed.id, feed.source, digest, snapshot_at, len(targets)))
+                         (feed.id, feed.source, digest, now, len(targets)))
         conn.execute("""INSERT INTO crawl_state(feed,source,digest,etag,last_modified,snapshot_at,checked_at,records)
                      VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(feed) DO UPDATE SET
                      source=excluded.source,digest=excluded.digest,etag=excluded.etag,
@@ -74,7 +81,7 @@ def crawl(conn: sqlite3.Connection, sources_path: Path, feeds_path: Path,
             result = fetch(feed.url, *(state or ("", "")))
             status = record(conn, feed, result, int(time.time()))
             print(f"{feed.id}: {status}")
-        except Exception as exc:
+        except (OSError, ValueError, sqlite3.Error) as exc:
             failures += 1
             print(f"{feed.id}: failed; last successful state retained: {exc}")
     if not count:

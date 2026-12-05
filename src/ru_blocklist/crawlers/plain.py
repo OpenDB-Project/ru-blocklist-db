@@ -12,9 +12,14 @@ class Feed:
     format: str
     evidence: str
     status: str
+    archive_at: int | None = None
 
 
 def parse(body: bytes, fmt: str) -> list[Target]:
+    if fmt in {"json_domain", "json_ip", "registry_gzip"}:
+        from .registry import parse_registry
+
+        return parse_registry(body, fmt)
     if fmt not in {"domain", "url", "ip", "ipv4", "ipv6"}:
         raise ValueError(f"unsupported feed format {fmt}")
     found = {}
