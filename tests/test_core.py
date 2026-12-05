@@ -1,13 +1,13 @@
 import sqlite3
-from dataclasses import replace
 from contextlib import closing
+from dataclasses import replace
 
 import pytest
 
+from ru_blocklist.builders import build
+from ru_blocklist.database import connect, ingest
 from ru_blocklist.models import Observation
 from ru_blocklist.normalizers import normalize
-from ru_blocklist.database import connect, ingest
-from ru_blocklist.builders import build
 
 
 def test_normalization():

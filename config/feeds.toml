@@ -1,0 +1,73 @@
+# Feed semantics are deliberately more conservative than routing list names.
+# Explicit review mode only; publication is controlled separately.
+[[feed]]
+id = "antifilter_download_domains"
+source = "antifilter_download"
+url = "https://antifilter.download/list/domains.lst"
+format = "domain"
+evidence = "community"
+status = "suspected"
+
+[[feed]]
+id = "antifilter_download_urls"
+source = "antifilter_download"
+url = "https://antifilter.download/list/urls.lst"
+format = "url"
+evidence = "community"
+status = "suspected"
+
+[[feed]]
+id = "antifilter_download_ip"
+source = "antifilter_download"
+url = "https://antifilter.download/list/ip.lst"
+format = "ip"
+evidence = "dns_association"
+status = "associated"
+
+[[feed]]
+id = "antifilter_download_ipresolve"
+source = "antifilter_download"
+url = "https://antifilter.download/list/ipresolve.lst"
+format = "ip"
+evidence = "dns_association"
+status = "associated"
+
+[[feed]]
+id = "antifilter_network_ipv4"
+source = "antifilter_network"
+url = "https://antifilter.network/download/ip.lst"
+format = "ipv4"
+evidence = "community"
+status = "suspected"
+
+[[feed]]
+id = "antifilter_network_ipv6"
+source = "antifilter_network"
+url = "https://antifilter.network/download/ip6.lst"
+format = "ipv6"
+evidence = "community"
+status = "suspected"
+
+[[feed]]
+id = "refilter_domains"
+source = "refilter"
+url = "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/main/domains_all.lst"
+format = "domain"
+evidence = "community"
+status = "suspected"
+
+[[feed]]
+id = "cdn_ipv4"
+source = "cdn_ip_ranges"
+url = "https://raw.githubusercontent.com/123jjck/cdn-ip-ranges/main/all/all_plain_ipv4.txt"
+format = "ipv4"
+evidence = "infrastructure"
+status = "associated"
+
+[[feed]]
+id = "cheburcheck_domains"
+source = "cheburcheck"
+url = "https://raw.githubusercontent.com/LowderPlay/cheburcheck/master/querying/dist-domains.txt"
+format = "domain"
+evidence = "community"
+status = "suspected"

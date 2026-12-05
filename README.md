@@ -28,3 +28,15 @@ The fixture contains synthetic data only. Do not distribute it as a real blockli
 `crawlers` and `measurements` feed normalized observations into the evidence database. The runtime builder projects approved evidence into a compact SQLite database; timestamps and conflicting observations remain explicit. No network service is required for local development.
 
 See [Russian documentation](README_RU.md) and [source registry](config/sources.toml).
+
+## Feed evaluation
+Nine passive text feeds have adapters. Collection and redistribution remain disabled by default.
+For explicit local evaluation (no publication):
+```sh
+ru-blocklist crawl --db data/evidence.db --source antifilter_network --review
+```
+Each feed has conditional HTTP requests, a canonical content digest and independent transaction.
+Unchanged or failed downloads do not overwrite historical observations. `crawl_state` records
+the latest successful snapshot; older observations are not current status and disappearance
+from a list is not proof of accessibility. No automated production releases yet.
+See [source audit](docs/source-audit.md).

@@ -1,4 +1,4 @@
-# Candidate registry. No external data is collected or redistributed until reviewed.
+# Default collection and publication remain disabled; explicit local review is supported.
 # enabled controls collection; redistributable controls public export independently.
 [[source]]
 id = "rublacklist"

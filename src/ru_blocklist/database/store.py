@@ -1,5 +1,6 @@
 """Idempotent transactional ingestion; no automatic nationwide inference."""
 import sqlite3
+
 from ..models import Observation
 from ..normalizers import normalize
 

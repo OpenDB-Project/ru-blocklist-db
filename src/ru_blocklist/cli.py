@@ -2,12 +2,13 @@
 import argparse
 import json
 import tomllib
-from pathlib import Path
 from contextlib import closing
+from pathlib import Path
 
+from .builders import build, compress
+from .crawlers.runner import crawl
 from .database import connect, ingest
 from .models import Observation
-from .builders import build, compress
 
 
 def main() -> None:
@@ -22,7 +23,19 @@ def main() -> None:
             cmd.add_argument("--output", type=Path, required=True)
             cmd.add_argument("--sources", type=Path, default=Path("config/sources.toml"))
             cmd.add_argument("--compress", action="store_true")
+    crawler = sub.add_parser("crawl")
+    crawler.add_argument("--db", type=Path, required=True)
+    crawler.add_argument("--sources", type=Path, default=Path("config/sources.toml"))
+    crawler.add_argument("--feeds", type=Path, default=Path("config/feeds.toml"))
+    crawler.add_argument("--source", action="append", default=[])
+    crawler.add_argument("--review", action="store_true", help="explicit local evaluation of disabled sources")
     args = parser.parse_args()
+    if args.command == "crawl":
+        with closing(connect(args.db)) as conn:
+            failures = crawl(conn, args.sources, args.feeds, set(args.source), args.review)
+        if failures:
+            raise SystemExit(1)
+        return
     if args.command == "build":
         config = tomllib.loads(args.sources.read_text())
         allowed = {s["id"] for s in config["source"] if s.get("redistributable") is True}

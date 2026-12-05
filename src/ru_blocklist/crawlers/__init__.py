@@ -1,5 +1,7 @@
 """Independent passive adapters implement this contract."""
-from typing import Iterable, Protocol
+from collections.abc import Iterable
+from typing import Protocol
+
 from ..models import Observation
 
 

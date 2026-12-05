@@ -20,6 +20,8 @@ def build(evidence: Path, output: Path, allowed: set[str]) -> None:
             with sqlite3.connect(evidence.resolve().as_uri() + "?mode=ro", uri=True) as src:
                 src.backup(dest)
             dest.execute("PRAGMA foreign_keys=ON")
+            dest.execute("DROP TABLE IF EXISTS crawl_snapshots")
+            dest.execute("DROP TABLE IF EXISTS crawl_state")
             # Approval is supplied by reviewed configuration, not by input records.
             for sid, name in dest.execute("SELECT id,name FROM sources").fetchall():
                 if name not in allowed:

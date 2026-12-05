@@ -44,3 +44,23 @@ CREATE TABLE IF NOT EXISTS observations (
 CREATE INDEX IF NOT EXISTS observations_lookup ON observations(target_id,location_id,observed_at);
 CREATE INDEX IF NOT EXISTS observations_source ON observations(source_id,observed_at);
 CREATE INDEX IF NOT EXISTS targets_ip ON targets(family,start,end);
+
+CREATE TABLE IF NOT EXISTS crawl_state (
+    feed TEXT PRIMARY KEY,
+    source TEXT NOT NULL,
+    digest TEXT NOT NULL,
+    etag TEXT NOT NULL,
+    last_modified TEXT NOT NULL,
+    snapshot_at INTEGER NOT NULL,
+    checked_at INTEGER NOT NULL,
+    records INTEGER NOT NULL CHECK(records > 0)
+);
+CREATE TABLE IF NOT EXISTS crawl_snapshots (
+    id INTEGER PRIMARY KEY,
+    feed TEXT NOT NULL,
+    source TEXT NOT NULL,
+    digest TEXT NOT NULL,
+    fetched_at INTEGER NOT NULL,
+    records INTEGER NOT NULL CHECK(records > 0)
+);
+CREATE INDEX IF NOT EXISTS crawl_snapshots_feed ON crawl_snapshots(feed, fetched_at);

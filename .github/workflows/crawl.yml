@@ -11,13 +11,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest tests/test_crawlers.py
       - run: |
           python - <<'PY'
           import tomllib
           from pathlib import Path
           sources = tomllib.loads(Path("config/sources.toml").read_text())["source"]
           assert len({s["id"] for s in sources}) == len(sources)
-          if any(s["enabled"] for s in sources):
-              raise SystemExit("Implement and audit the adapter before enabling collection")
-          print("No audited adapters enabled yet")
+          assert not any(s["enabled"] for s in sources), "Persistent scheduled collection not enabled yet"
           PY
+      - run: ru-blocklist crawl --db data/evidence.db

@@ -3,7 +3,9 @@
 Active requests are deliberately not scheduled until provider terms, quota
 and geographic coverage have been reviewed.
 """
-from typing import Iterable, Protocol
+from collections.abc import Iterable
+from typing import Protocol
+
 from ..models import Observation
 
 
